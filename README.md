@@ -1,38 +1,51 @@
-# Periodic Table Offline App (decoded)
+# Periodic Table Android
 
-This repository contains an Apktool decode of the Android app `io.periodictable.offline`. It is useful for inspecting and making small changes to the packaged app, but it is **not the original Android source project**. The Android wrapper is Smali; the original Java/Kotlin source, Gradle files, and signing key are not available.
+An offline periodic table app built around an Android WebView. This repository contains a decoded APK, not the original Android source project: the Android wrapper is Smali, and the original Java/Kotlin sources, Gradle project, and signing key are unavailable.
 
-## Contents
+## Project layout
 
-- `AndroidManifest.xml` — decoded manifest. Debugging and Android backups are disabled in this working copy.
-- `smali/` and `smali_classes2/` — disassembled DEX code for the Android wrapper.
-- `assets/site/` — bundled website, including element pages, chemistry tools, styles, scripts, fonts, and images.
-- `res/` — decoded Android resources.
-- `original/` — manifest and APK signing metadata retained by Apktool for reference. These signatures do not sign a rebuilt APK.
-- `apktool.yml` — Apktool decode metadata.
+```text
+.
+├── AndroidManifest.xml       # Decoded Android manifest
+├── apktool.yml               # Apktool decode/build metadata
+├── assets/site/              # Web content loaded by the app's WebView
+├── original/                 # Decode provenance and APK signing metadata
+├── res/                      # Decoded Android resources
+├── smali/                    # First DEX disassembly
+├── smali_classes2/           # Second DEX disassembly
+└── scripts/build-apk.sh      # Reproducible unsigned APK build command
+```
 
-The website is bundled locally, though some pages include external advertising and analytics scripts and can make network requests.
+The WebView entry point is `assets/site/index.html`. Its location matches the `file:///android_asset/site/` URL used by the decoded Android wrapper.
 
 ## Build
 
-Requires Apktool and a compatible Android resource toolchain. From this directory:
+Install Apktool and a compatible Android resource toolchain, then run:
 
 ```sh
-apktool b . -o build/periodic-table-unsigned.apk
+./scripts/build-apk.sh
 ```
 
-The build output is unsigned and cannot be distributed as the original signed app. The original signing key cannot be recovered from an APK.
+The unsigned APK is written to `build/periodic-table-unsigned.apk`. To choose another output path:
 
-The decoded tree was checked with Apktool 2.7.0-dirty. DEX assembly succeeded, but resource compilation failed in `aapt` with `First type is not attr`. A successful rebuild has not been verified; newer or different Apktool/resource toolchains may be needed.
+```sh
+./scripts/build-apk.sh /path/to/output.apk
+```
 
-## Provenance
+This project was previously checked with Apktool 2.7.0-dirty. DEX assembly succeeded, but resource compilation failed in `aapt` with `First type is not attr`. A successful rebuild has not been verified; another Apktool/resource-toolchain combination may be needed. The generated APK is unsigned and cannot be distributed as the original app. The original signing key cannot be recovered from the APK.
 
-The source APK was `Periodic Table.apk` and is not included in this repository. Its SHA-256 is:
+## Provenance and limitations
+
+The source APK was `Periodic Table.apk` and is not included. Its SHA-256 is:
 
 ```text
 7baa12910a00b151f888991059a31cbee1520e74082f3abfc05d834d970e94aa
 ```
 
-## Notes for changes
+`assets/site/` contains packaged website output rather than maintainable source modules. Some pages include external advertising or analytics scripts and may make network requests. There is no automated test suite or original Gradle project in this decoded repository.
 
-Keep generated build output and signing materials out of version control. The `assets/site/` files are packaged website output, not maintainable source modules; edits there should be made carefully and checked against linked local assets. There is no automated test suite in this decoded project.
+`original/` retains manifest and signing metadata for reference; those files do not provide the private key needed to sign a rebuilt app.
+
+## Contributing
+
+Keep generated build output and signing materials out of version control. Make web-content changes under `assets/site/` and preserve the linked local files and relative paths used by the pages.
