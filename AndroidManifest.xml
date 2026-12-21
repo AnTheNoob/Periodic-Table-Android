@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="io.periodictable.offline" platformBuildVersionCode="35" platformBuildVersionName="15">
+    <application android:allowBackup="false" android:debuggable="false" android:extractNativeLibs="false" android:icon="@drawable/app_icon" android:label="Periodic Table" android:supportsRtl="true" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="false">
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:name="io.periodictable.offline.MainActivity" android:screenOrientation="unspecified">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,25 @@
+# Apktool and Android build output
+/build/
+/dist/
+*.apk
+*.aab
+*.apks
+*.dex
+
+# Signing keys and local credentials
+*.jks
+*.keystore
+local.properties
+keystore.properties
+
+# IDE and operating system files
+.idea/
+.gradle/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary/editor files
+*.swp
+*.swo
+*~
