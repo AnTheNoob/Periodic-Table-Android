@@ -1,51 +1,32 @@
 # Periodic Table Android
 
-An offline periodic table app built around an Android WebView. This repository contains a decoded APK, not the original Android source project: the Android wrapper is Smali, and the original Java/Kotlin sources, Gradle project, and signing key are unavailable.
+An offline periodic table app for Android. This repository uses the decoded APK files as its source code: the Android wrapper is Smali, the app resources are under `res/`, and the WebView content is under `assets/site/`.
 
-## Project layout
+## Download
 
-```text
-.
-├── AndroidManifest.xml       # Decoded Android manifest
-├── apktool.yml               # Apktool decode/build metadata
-├── assets/site/              # Web content loaded by the app's WebView
-├── original/                 # Decode provenance and APK signing metadata
-├── res/                      # Decoded Android resources
-├── smali/                    # First DEX disassembly
-├── smali_classes2/           # Second DEX disassembly
-└── scripts/build-apk.sh      # Reproducible unsigned APK build command
-```
+Download **Periodic Table.apk** from the [latest GitHub Release](https://github.com/AnTheNoob/Periodic-Table-Android/releases/latest) and install it on an Android device. The APK in the release is the supplied app binary.
 
-The WebView entry point is `assets/site/index.html`. Its location matches the `file:///android_asset/site/` URL used by the decoded Android wrapper.
+## Source layout
 
-## Build
+- `AndroidManifest.xml` — Android app manifest
+- `smali/` and `smali_classes2/` — decoded Android bytecode
+- `res/` — decoded Android resources
+- `assets/site/` — bundled website loaded by the app's WebView
+- `apktool.yml` — Apktool metadata
+- `original/` — decode provenance and APK signing metadata
 
-Install Apktool and a compatible Android resource toolchain, then run:
+The WebView loads `file:///android_asset/site/index.html`, which corresponds to `assets/site/index.html` in this repository. This is a decoded APK project, not the original Java/Kotlin and Gradle project. Some web assets are packaged output.
+
+## Rebuild
+
+With Apktool and a compatible Android resource toolchain installed, run:
 
 ```sh
 ./scripts/build-apk.sh
 ```
 
-The unsigned APK is written to `build/periodic-table-unsigned.apk`. To choose another output path:
+The script writes an unsigned APK to `build/periodic-table-unsigned.apk`. Rebuilding this decoded project may require a different Apktool/resource toolchain; Apktool 2.7.0-dirty with the available `aapt` has reported `First type is not attr!`. A rebuilt unsigned APK is not the same as the signed release APK.
 
-```sh
-./scripts/build-apk.sh /path/to/output.apk
-```
+## Notes
 
-This project was previously checked with Apktool 2.7.0-dirty. DEX assembly succeeded, but resource compilation failed in `aapt` with `First type is not attr`. A successful rebuild has not been verified; another Apktool/resource-toolchain combination may be needed. The generated APK is unsigned and cannot be distributed as the original app. The original signing key cannot be recovered from the APK.
-
-## Provenance and limitations
-
-The source APK was `Periodic Table.apk` and is not included. Its SHA-256 is:
-
-```text
-7baa12910a00b151f888991059a31cbee1520e74082f3abfc05d834d970e94aa
-```
-
-`assets/site/` contains packaged website output rather than maintainable source modules. Some pages include external advertising or analytics scripts and may make network requests. There is no automated test suite or original Gradle project in this decoded repository.
-
-`original/` retains manifest and signing metadata for reference; those files do not provide the private key needed to sign a rebuilt app.
-
-## Contributing
-
-Keep generated build output and signing materials out of version control. Make web-content changes under `assets/site/` and preserve the linked local files and relative paths used by the pages.
+The signing key used for the supplied APK is not included, and cannot be recovered from the APK. Keep signing keys and generated build files out of version control. Some pages include external advertising or analytics scripts and may make network requests.
